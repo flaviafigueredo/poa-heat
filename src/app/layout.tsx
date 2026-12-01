@@ -17,10 +17,27 @@ const sans = Inter({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://poa-heat.pages.dev";
+const description = `${seriesLengthText} de temperatura diária em Porto Alegre, de ${seriesStartYear} até hoje, contados em gráficos.`;
+
 export const metadata: Metadata = {
   title: siteTitle,
-  // Montada com os dados, para acompanhar a série quando um ano novo entra.
-  description: `${seriesLengthText} de temperatura diária em Porto Alegre, de ${seriesStartYear} até hoje, contados em gráficos.`,
+  description,
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    title: siteTitle,
+    description,
+    url: siteUrl,
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+    type: "website",
+    locale: "pt_BR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
